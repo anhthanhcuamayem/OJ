@@ -1,0 +1,28 @@
+services:
+  oj-mini:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      HOST: 127.0.0.1
+      PORT: 3000
+      DATABASE_PATH: /app/data/oj.db
+      TESTCASE_DIR: /app/data/testcases
+      JUDGE_WORK_DIR: /tmp
+    network_mode: host
+    read_only: true
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 2.0
+    mem_limit: 2g
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,nosuid,size=512m,mode=1777
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

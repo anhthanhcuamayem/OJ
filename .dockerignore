@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+coverage
+data/oj.db
+data/oj.db-*
+.azure/.preview-temp
+**/*.log

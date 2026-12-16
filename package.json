@@ -1,0 +1,25 @@
+{
+  "name": "oj-mini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rootless, single-worker online judge for trusted local use",
+  "main": "server.js",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node migrations.js",
+    "check": "node --check server.js && node --check judge.js && node --check db.js && node --check migrations.js && node --check archive.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "yauzl": "^3.2.0"
+  },
+  "devDependencies": {
+    "yazl": "^3.3.1"
+  }
+}

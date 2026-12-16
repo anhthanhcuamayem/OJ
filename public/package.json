@@ -1,0 +1,13 @@
+{
+  "name": "oj-mini-static-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "build": "node scripts/check-static.mjs"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}
