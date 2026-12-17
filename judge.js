@@ -60,7 +60,7 @@ async function runLimitedCommand({
   const memoryKb = String(Math.max(16, memoryLimitMb) * 1024);
   const outputBlocks = String(Math.ceil(MAX_OUTPUT_BYTES / 1024));
   const childArgs = [
-    '--signal=TERM', '--kill-after=500ms', timeoutSeconds,
+    '--signal=TERM', '--kill-after=1s', timeoutSeconds,
     'bash', '-c', LIMIT_WRAPPER, 'oj-runner',
     memoryKb, outputBlocks, command, ...args
   ];
